@@ -1,0 +1,12 @@
+statistics:
+  cost: -104
+  TA_runtime: 0
+  newnode_runtime: 0
+  firstconflict_runtime: 0
+  runtime: 0
+  lowlevel_search_time: 0
+  total_lowlevel_node: 1
+  lowLevelExpanded: 22
+  numTaskAssignments: 1
+  numTaskAssignmentChanged: 0
+schedule:

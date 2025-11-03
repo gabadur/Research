@@ -1,0 +1,51 @@
+agents:
+- name: agent0
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  start: [15, 1]
+- name: agent1
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  start: [15, 3]
+- name: agent2
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  start: [15, 6]
+- name: agent3
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  start: [15, 10]
+- name: agent4
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  start: [15, 12]
+- name: agent5
+  potentialGoals:
+  - [10, 2]
+  - [8, 2]
+  - [9, 6]
+  - [7, 6]
+  - [5, 2]
+  - [12,14]
+  start: [15, 14]
+map: mine.map

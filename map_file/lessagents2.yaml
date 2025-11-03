@@ -1,0 +1,14 @@
+agents:
+- name: agent0
+  potentialGoals:
+  - [15, 5]
+  - [15, 6]
+  - [15, 7]
+  start: [10, 3]
+- name: agent1
+  potentialGoals:
+  - [15, 5]
+  - [15, 6]
+  - [15, 7]
+  start: [8, 3]
+map: mine.map

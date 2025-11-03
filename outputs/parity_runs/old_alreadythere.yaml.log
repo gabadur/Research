@@ -1,0 +1,505 @@
+=== ITACBS Lifelong Controller Setup ===
+File paths are simplified:
+  - Input files: assumed to be in 'map_file/' directory
+  - Output files: assumed to be in 'outputs/' directory
+  - You only need to enter the filename (e.g., 'test.yaml')
+
+Available map files in map_file/ directory:
+  1. alreadythere.yaml
+  2. debug_cbs_data.yaml
+  3. debug_data.yaml
+  4. lessagents.yaml
+  5. lessagents2.yaml
+  6. nogoals.yaml
+  7. test.yaml
+  8. test_no_final.yaml
+  9. testmid.yaml
+  10. testmid2.yaml
+
+Enter YAML file name: ✓ YAML file found: map_file/alreadythere.yaml
+Enter output file name: ✓ Output file set to: outputs/result_old.yaml
+
+=== Initializing ITACBS Controller ===
+✓ Successfully loaded map and agents from: map_file/alreadythere.yaml
+✓ Output will be written to: outputs/result_old.yaml
+✓ ITACBS executable: build/ITACBS_remake
+
+=== ITACBS Lifelong Controller ===
+Commands:
+  print  - Print current map and robot status
+  run    - Run ITACBS algorithm
+  quit/Q - Exit the program
+========================================
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_1.yaml
+Running command: build/ITACBS_remake -i temp_input_1.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_2.yaml
+Running command: build/ITACBS_remake -i temp_input_2.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_3.yaml
+Running command: build/ITACBS_remake -i temp_input_3.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_4.yaml
+Running command: build/ITACBS_remake -i temp_input_4.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_5.yaml
+Running command: build/ITACBS_remake -i temp_input_5.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_6.yaml
+Running command: build/ITACBS_remake -i temp_input_6.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_7.yaml
+Running command: build/ITACBS_remake -i temp_input_7.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_8.yaml
+Running command: build/ITACBS_remake -i temp_input_8.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_9.yaml
+Running command: build/ITACBS_remake -i temp_input_9.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 2
+Unique Goals: 2
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+
+Robot Status:
+  Robot 0 (agent0): Position=(10, 3), At goal
+  Robot 1 (agent1): Position=(8, 3), At goal
+
+Enter command: 
+=== Running ITACBS Algorithm ===
+  Available goals: []
+  No goals available for any robot - all staying in place
+✓ Created temporary input file: temp_input_10.yaml
+Running command: build/ITACBS_remake -i temp_input_10.yaml -o outputs/result_old.yaml
+✓ ITACBS execution completed successfully
+✓ Results written to: outputs/result_old.yaml
+  agent0: moved to (10, 3)
+  agent1: moved to (8, 3)
+✓ Robot positions updated from output file
+
+Enter command: Cleaning up temporary files...
+Cleaned up: temp_input_6.yaml
+Cleaned up: temp_input_7.yaml
+Cleaned up: temp_input_4.yaml
+Cleaned up: temp_input_8.yaml
+Cleaned up: temp_input_5.yaml
+Cleaned up: temp_input_9.yaml
+Cleaned up: temp_input_2.yaml
+Cleaned up: temp_input_3.yaml
+Cleaned up: temp_input_1.yaml
+Cleaned up: temp_input_10.yaml
+Goodbye!

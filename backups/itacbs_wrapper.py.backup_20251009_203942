@@ -1,0 +1,656 @@
+#!/usr/bin/env python3
+"""
+ITACBS Python Wrapper
+Replicates the C++ map reading logic exactly for lifelong operation
+"""
+
+import yaml
+import os
+from pathlib import Path
+from typing import List, Tuple, Set, Dict, Any
+from dataclasses import dataclass
+
+# ANSI color codes for terminal output
+class Colors:
+    RED = '\033[91m'
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    BLUE = '\033[94m'
+    MAGENTA = '\033[95m'
+    CYAN = '\033[96m'
+    WHITE = '\033[97m'
+    BOLD = '\033[1m'
+    END = '\033[0m'  # Reset to default
+
+
+@dataclass
+class Location:
+    """Represents a grid location (x, y) - matches C++ Location struct"""
+    x: int
+    y: int
+    
+    def __hash__(self):
+        return hash((self.x, self.y))
+    
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+
+@dataclass
+class Agent:
+    """Represents an agent with start position and potential goals"""
+    name: str
+    start: Tuple[int, int]  # (x, y)
+    potential_goals: List[Tuple[int, int]]  # List of (x, y) positions
+
+
+class ITACBSMapReader:
+    """
+    Python implementation that exactly matches C++ map reading logic
+    """
+    
+    def __init__(self):
+        self.row_number = 0
+        self.col_number = 0
+        self.obstacles: Set[Location] = set()
+        self.start_positions: Set[Location] = set()  # Track c positions from map files
+        self.agents: List[Agent] = []
+        self.goal_to_idx: Dict[Location, int] = {}
+        self.idx_to_goal: Dict[int, Location] = {}
+    
+    def read_yaml_file(self, yaml_file_path: str) -> bool:
+        """
+        Read YAML file and parse map + agents - matches C++ init_map function
+        Returns True if successful, False otherwise
+        """
+        try:
+            with open(yaml_file_path, 'r') as file:
+                config = yaml.safe_load(file)
+            
+            # Parse map - matches C++ logic exactly
+            if not self._parse_map(config, yaml_file_path):
+                return False
+            
+            # Parse agents - matches C++ logic exactly
+            if not self._parse_agents(config):
+                return False
+            
+            # Build goal mappings - matches C++ logic exactly
+            self._build_goal_mappings()
+            
+            return True
+            
+        except Exception as e:
+            print(f"Error reading YAML file: {e}")
+            return False
+    
+    def _parse_map(self, config: Dict[str, Any], yaml_file_path: str) -> bool:
+        """
+        Parse map data - exactly matches C++ map parsing logic
+        """
+        map_data = config.get("map")
+        if not map_data:
+            print("No map data found in YAML")
+            return False
+        
+        # Check if map is inline (dict) or external file (string)
+        if isinstance(map_data, dict):
+            # Inline map format - matches C++ IsMap() check
+            return self._parse_inline_map(map_data)
+        else:
+            # External map file format - matches C++ else branch
+            return self._parse_external_map(map_data, yaml_file_path)
+    
+    def _parse_inline_map(self, map_data: Dict[str, Any]) -> bool:
+        """
+        Parse inline map - matches C++ inline map logic
+        """
+        try:
+            dimensions = map_data["dimensions"]
+            self.row_number = dimensions[0]
+            self.col_number = dimensions[1]
+            
+            # Parse obstacles - matches C++ obstacle parsing
+            for obstacle in map_data.get("obstacles", []):
+                x, y = obstacle[0], obstacle[1]
+                self.obstacles.add(Location(x, y))
+            
+            return True
+            
+        except Exception as e:
+            print(f"Error parsing inline map: {e}")
+            return False
+    
+    def _parse_external_map(self, map_filename: str, yaml_file_path: str) -> bool:
+        """
+        Parse external map file - exactly matches C++ external map logic
+        """
+        try:
+            # Build map file path - matches C++ path construction
+            yaml_path = Path(yaml_file_path)
+            yaml_dir = yaml_path.parent
+            map_file_path = yaml_dir / map_filename
+            
+            # Read map file once and extract both obstacles and start positions
+            ret_map, start_positions = self._read_map_file(str(map_file_path))
+            if ret_map is None:
+                return False
+            
+            # Set dimensions and obstacles - matches C++ logic exactly
+            self.row_number = len(ret_map)
+            self.col_number = len(ret_map[0]) if ret_map else 0
+            
+            # Store start positions from map file
+            self.start_positions = start_positions
+            
+            for i in range(self.row_number):
+                for j in range(self.col_number):
+                    if ret_map[i][j]:  # True = obstacle
+                        self.obstacles.add(Location(i, j))
+            
+            return True
+            
+        except Exception as e:
+            print(f"Error parsing external map: {e}")
+            return False
+    
+    def _read_map_file(self, map_file_path: str) -> tuple[List[List[bool]], Set[Location]]:
+        """
+        Read .map file once and extract both obstacles and start positions
+        Returns: (obstacle_map, start_positions)
+        c characters are treated as starting positions (free space)
+        """
+        try:
+            with open(map_file_path, 'r') as file:
+                lines = file.readlines()
+            
+            # Skip first 4 lines - matches C++ logic
+            map_lines = lines[4:]
+            
+            ret_map = []
+            start_positions = set()
+            
+            for i, line in enumerate(map_lines):
+                row = []
+                for j, char in enumerate(line):
+                    if char == '\n': 
+                        break  # matches C++ break condition
+                    if char == '.':
+                        row.append(False)  # Free space (0)
+                    elif char == 'c':
+                        row.append(False)  # Free space (0) - c is starting position, not obstacle
+                        start_positions.add(Location(i, j))  # Track start position
+                    else:
+                        row.append(True)   # Obstacle (1) - any non-dot, non-c character
+                ret_map.append(row)
+            
+            return ret_map, start_positions
+            
+        except Exception as e:
+            print(f"Unable to open map file {map_file_path}: {e}")
+            return None, set()
+    
+    
+    def _parse_agents(self, config: Dict[str, Any]) -> bool:
+        """
+        Parse agents data - matches C++ agent parsing logic
+        """
+        try:
+            agents_data = config.get("agents", [])
+            
+            for agent_data in agents_data:
+                name = agent_data.get("name", "")
+                start = tuple(agent_data["start"])  # [x, y] -> (x, y)
+                
+                # Handle both 'potentialGoals' and 'goal' formats
+                if "potentialGoals" in agent_data:
+                    potential_goals = [tuple(goal) for goal in agent_data["potentialGoals"]]
+                elif "goal" in agent_data:
+                    potential_goals = [tuple(agent_data["goal"])]
+                else:
+                    print(f"Agent {name} has no goals defined")
+                    return False
+                
+                agent = Agent(name=name, start=start, potential_goals=potential_goals)
+                self.agents.append(agent)
+            
+            return True
+            
+        except Exception as e:
+            print(f"Error parsing agents: {e}")
+            return False
+    
+    def _build_goal_mappings(self):
+        """
+        Build goal to index mappings - matches C++ goal mapping logic
+        """
+        all_goal_locations = set()
+        
+        # Collect all unique goal locations
+        for agent in self.agents:
+            for goal in agent.potential_goals:
+                all_goal_locations.add(Location(goal[0], goal[1]))
+        
+        # Build mappings - matches C++ logic exactly
+        cnt = 0
+        for location in all_goal_locations:
+            self.goal_to_idx[location] = cnt
+            self.idx_to_goal[cnt] = location
+            cnt += 1
+    
+    def get_map_info(self) -> Dict[str, Any]:
+        """Get map information for debugging/verification"""
+        return {
+            "dimensions": (self.row_number, self.col_number),
+            "obstacle_count": len(self.obstacles),
+            "start_positions_count": len(self.start_positions),
+            "agent_count": len(self.agents),
+            "unique_goals": len(self.goal_to_idx),
+            "obstacles": [(loc.x, loc.y) for loc in self.obstacles],
+            "start_positions": [(loc.x, loc.y) for loc in self.start_positions],
+            "agents": [
+                {
+                    "name": agent.name,
+                    "start": agent.start,
+                    "potential_goals": agent.potential_goals
+                }
+                for agent in self.agents
+            ]
+        }
+    
+    def print_map_ascii(self):
+        """Print ASCII representation of the map for debugging"""
+        print(f"Map: {self.row_number}x{self.col_number}")
+        print("Legend: . = free, # = obstacle, C = start pos, S = agent start, G = goal")
+        
+        # Create map grid
+        grid = [['.' for _ in range(self.col_number)] for _ in range(self.row_number)]
+        
+        # Mark obstacles
+        for obstacle in self.obstacles:
+            grid[obstacle.x][obstacle.y] = '#'
+        
+        # Mark c positions from map file
+        for start_pos in self.start_positions:
+            if 0 <= start_pos.x < self.row_number and 0 <= start_pos.y < self.col_number:
+                grid[start_pos.x][start_pos.y] = 'C'
+        
+        # Mark agent starts
+        for i, agent in enumerate(self.agents):
+            x, y = agent.start
+            if 0 <= x < self.row_number and 0 <= y < self.col_number:
+                grid[x][y] = f'S{i}'
+        
+        # Mark goals (use first goal for each agent for simplicity)
+        for i, agent in enumerate(self.agents):
+            if agent.potential_goals:
+                x, y = agent.potential_goals[0]
+                if 0 <= x < self.row_number and 0 <= y < self.col_number:
+                    grid[x][y] = f'G{i}'
+        
+        # Print grid
+        for row in grid:
+            print(' '.join(f'{cell:>3}' for cell in row))
+
+
+class ITACBSController:
+    """
+    Interactive controller for ITACBS lifelong operation
+    """
+    
+    def __init__(self, yaml_file: str, output_file: str, itacbs_executable: str = "build/ITACBS_remake"):
+        self.yaml_file = yaml_file
+        self.output_file = output_file
+        self.itacbs_executable = itacbs_executable
+        self.reader = ITACBSMapReader()
+        self.current_agent_positions = {}  # Track current robot positions
+        self.current_goal_assignments = {}  # Track current goal assignments
+        
+        # Load initial map and agent data
+        if not self.reader.read_yaml_file(yaml_file):
+            raise ValueError(f"Failed to parse YAML file: {yaml_file}")
+        
+        # Initialize robot positions to start positions
+        for i, agent in enumerate(self.reader.agents):
+            self.current_agent_positions[i] = agent.start
+            self.current_goal_assignments[i] = None  # No goals assigned yet
+        
+        print(f"✓ Successfully loaded map and agents from: {yaml_file}")
+        print(f"✓ Output will be written to: {output_file}")
+        print(f"✓ ITACBS executable: {itacbs_executable}")
+    
+    def print_map_and_robots(self):
+        """Print the current map with robot positions"""
+        print(f"\n=== Current Map and Robot Status ===")
+        
+        # Print map information
+        info = self.reader.get_map_info()
+        print(f"Map: {info['dimensions'][0]}x{info['dimensions'][1]}")
+        print(f"Obstacles: {info['obstacle_count']}")
+        print(f"Start Positions (c): {info['start_positions_count']}")
+        print(f"Total Agents: {info['agent_count']}")
+        print(f"Unique Goals: {info['unique_goals']}")
+        
+        # Create map grid with current robot positions
+        grid = [['.' for _ in range(self.reader.col_number)] for _ in range(self.reader.row_number)]
+        
+        # Mark obstacles
+        for obstacle in self.reader.obstacles:
+            grid[obstacle.x][obstacle.y] = '#'
+        
+        # Mark c positions from map file
+        for start_pos in self.reader.start_positions:
+            if 0 <= start_pos.x < self.reader.row_number and 0 <= start_pos.y < self.reader.col_number:
+                grid[start_pos.x][start_pos.y] = 'C'
+        
+        # Mark all potential goals
+        for i, agent in enumerate(self.reader.agents):
+            for goal_x, goal_y in agent.potential_goals:
+                if 0 <= goal_x < self.reader.row_number and 0 <= goal_y < self.reader.col_number:
+                    # Use a unique identifier for each goal
+                    goal_id = f'G{i}_{agent.potential_goals.index((goal_x, goal_y))}'
+                    grid[goal_x][goal_y] = goal_id
+        
+        # Mark current robot positions
+        for agent_id, position in self.current_agent_positions.items():
+            x, y = position
+            if 0 <= x < self.reader.row_number and 0 <= y < self.reader.col_number:
+                grid[x][y] = f'R{agent_id}'
+        
+        # Print grid with colored goals
+        print(f"\nASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):")
+        for row in grid:
+            colored_row = []
+            for cell in row:
+                if isinstance(cell, str) and cell.startswith('G'):
+                    # Color goals in red
+                    colored_cell = f"{Colors.RED}{cell}{Colors.END}"
+                else:
+                    colored_cell = str(cell)
+                colored_row.append(colored_cell)
+            print(' '.join(f'{cell:>3}' for cell in colored_row))
+        
+        # Print goals summary
+        print(f"\n{Colors.RED}Potential Goals:{Colors.END}")
+        for i, agent in enumerate(self.reader.agents):
+            goals_str = ", ".join([f"({gx},{gy})" for gx, gy in agent.potential_goals])
+            print(f"  {agent.name}: {goals_str}")
+        
+        # Print robot status
+        print(f"\nRobot Status:")
+        for agent_id, position in self.current_agent_positions.items():
+            agent = self.reader.agents[agent_id]
+            goal_assignment = self.current_goal_assignments[agent_id]
+            goal_str = f"Goal: {goal_assignment}" if goal_assignment is not None else "No goal assigned"
+            print(f"  Robot {agent_id} ({agent.name}): Position={position}, {goal_str}")
+    
+    def _create_temp_input_file(self):
+        """Create temporary input file for next run with filtered goals"""
+        temp_filename = f"temp_input_{self.run_number + 1}.yaml"
+        
+        # Filter goals: remove goals that robots are currently occupying
+        all_current_positions = set(self.current_agent_positions.values())
+        
+        for i, agent in enumerate(self.reader.agents):
+            # Filter out goals that robots are currently at
+            filtered_goals = [
+                goal for goal in agent.potential_goals 
+                if tuple(goal) not in all_current_positions
+            ]
+            agent.potential_goals = filtered_goals
+        
+        # Generate YAML content
+        yaml_content = self._generate_yaml_content()
+        
+        # Write to temporary file
+        with open(temp_filename, 'w') as f:
+            f.write(yaml_content)
+        
+        print(f"✓ Created temporary input file: {temp_filename}")
+        return temp_filename
+
+    def _generate_yaml_content(self):
+        """Generate YAML content for temp input file"""
+        # Get current robot positions
+        current_positions = self.current_agent_positions
+        
+        # Create agents section
+        agents_section = []
+        for i, agent in enumerate(self.reader.agents):
+            current_pos = current_positions.get(i, agent.start)
+            agent_data = {
+                'name': agent.name,
+                'start': [current_pos[0], current_pos[1]],
+                'potentialGoals': [[goal[0], goal[1]] for goal in agent.potential_goals]
+            }
+            agents_section.append(agent_data)
+        
+        # Create YAML structure
+        yaml_data = {
+            'agents': agents_section,
+            'map': {
+                'file': self.reader.map_filename
+            }
+        }
+        
+        return yaml.dump(yaml_data, default_flow_style=False)
+
+    def run_itacbs(self):
+        """Run the ITACBS algorithm"""
+        import subprocess
+        import os
+        
+        print(f"\n=== Running ITACBS Algorithm ===")
+        
+        # Check if ITACBS executable exists
+        if not os.path.exists(self.itacbs_executable):
+            print(f"✗ ITACBS executable not found: {self.itacbs_executable}")
+            print("Please build the project first with: cd build && cmake .. && make")
+            return False
+        
+        try:
+            # Create temp input file with filtered goals
+            temp_input_file = self._create_temp_input_file()
+            
+            # Run ITACBS with temp YAML file
+            cmd = [self.itacbs_executable, "-i", temp_input_file, "-o", self.output_file]
+            print(f"Running command: {' '.join(cmd)}")
+            
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)  # 5 minute timeout
+            
+            if result.returncode == 0:
+                print("✓ ITACBS execution completed successfully")
+                print(f"✓ Results written to: {self.output_file}")
+                
+                # Parse output file to update robot positions
+                if self._parse_output_file():
+                    print("✓ Robot positions updated from output file")
+                else:
+                    print("⚠ Could not parse output file, robot positions not updated")
+                return True
+            else:
+                print(f"✗ ITACBS execution failed with return code: {result.returncode}")
+                print(f"Error output: {result.stderr}")
+                return False
+                
+        except subprocess.TimeoutExpired:
+            print("✗ ITACBS execution timed out (5 minutes)")
+            return False
+        except Exception as e:
+            print(f"✗ Error running ITACBS: {e}")
+            return False
+    
+    def _parse_output_file(self):
+        """Parse ITACBS output file to update robot positions"""
+        try:
+            with open(self.output_file, 'r') as file:
+                output_data = yaml.safe_load(file)
+            
+            if 'schedule' not in output_data:
+                print("⚠ No schedule found in output file")
+                return False
+            
+            # Update robot positions from the last step of each agent's path
+            for agent_name, path in output_data['schedule'].items():
+                if path and len(path) > 0:
+                    # Get the last position in the path (final destination)
+                    final_step = path[-1]
+                    x, y = final_step['x'], final_step['y']
+                    
+                    # Find agent ID from name
+                    agent_id = None
+                    for i, agent in enumerate(self.reader.agents):
+                        if agent.name == agent_name:
+                            agent_id = i
+                            break
+                    
+                    if agent_id is not None:
+                        self.current_agent_positions[agent_id] = (x, y)
+                        self.visited_positions.add((x, y))  # Track visited position
+                        print(f"  {agent_name}: moved to ({x}, {y})")
+            
+            return True
+            
+        except Exception as e:
+            print(f"✗ Error parsing output file: {e}")
+            return False
+    
+    def interactive_loop(self):
+        """Main interactive command loop"""
+        print(f"\n=== ITACBS Lifelong Controller ===")
+        print("Commands:")
+        print("  print  - Print current map and robot status")
+        print("  run    - Run ITACBS algorithm")
+        print("  quit/Q - Exit the program")
+        print("=" * 40)
+        
+        while True:
+            try:
+                command = input("\nEnter command: ").strip().lower()
+                
+                if command in ['quit', 'q']:
+                    print("Goodbye!")
+                    break
+                elif command == 'print':
+                    self.print_map_and_robots()
+                elif command == 'run':
+                    self.run_itacbs()
+                elif command == '':
+                    continue  # Empty command, just continue
+                else:
+                    print(f"Unknown command: '{command}'")
+                    print("Available commands: print, run, quit/Q")
+                    
+            except KeyboardInterrupt:
+                print("\nGoodbye!")
+                break
+            except EOFError:
+                print("\nGoodbye!")
+                break
+
+
+def get_user_input():
+    """Get map file and output file from user interactively"""
+    import os
+    import glob
+    
+    print("=== ITACBS Lifelong Controller Setup ===")
+    print("File paths are simplified:")
+    print("  - Input files: assumed to be in 'map_file/' directory")
+    print("  - Output files: assumed to be in 'outputs/' directory")
+    print("  - You only need to enter the filename (e.g., 'test.yaml')")
+    print()
+    
+    # Show available map files
+    map_files = glob.glob("map_file/*.yaml")
+    if map_files:
+        print("Available map files in map_file/ directory:")
+        for i, file in enumerate(map_files, 1):
+            filename = os.path.basename(file)
+            print(f"  {i}. {filename}")
+        print()
+    
+    # Get map file
+    while True:
+        yaml_filename = input("Enter YAML map filename (e.g., 'debug_cbs_data.yaml'): ").strip()
+        if not yaml_filename:
+            print("Please enter a filename.")
+            continue
+        
+        # Remove quotes if user added them
+        yaml_filename = yaml_filename.strip('"\'')
+        
+        # Add .yaml extension if not provided
+        if not yaml_filename.endswith('.yaml'):
+            yaml_filename += '.yaml'
+        
+        # Construct full path
+        yaml_file = os.path.join("map_file", yaml_filename)
+        
+        if os.path.exists(yaml_file):
+            print(f"✓ Found map file: {yaml_file}")
+            break
+        else:
+            print(f"✗ File not found: {yaml_file}")
+            print("Please check the filename and try again.")
+            if map_files:
+                print("Available files:", [os.path.basename(f) for f in map_files])
+    
+    # Get output file
+    while True:
+        output_filename = input("Enter output filename (e.g., 'result.yaml'): ").strip()
+        if not output_filename:
+            print("Please enter a filename.")
+            continue
+        
+        # Remove quotes if user added them
+        output_filename = output_filename.strip('"\'')
+        
+        # Add .yaml extension if not provided
+        if not output_filename.endswith('.yaml'):
+            output_filename += '.yaml'
+        
+        # Construct full path
+        output_file = os.path.join("outputs", output_filename)
+        
+        # Create outputs directory if it doesn't exist
+        if not os.path.exists("outputs"):
+            try:
+                os.makedirs("outputs")
+                print(f"✓ Created outputs directory")
+            except Exception as e:
+                print(f"✗ Could not create outputs directory: {e}")
+                continue
+        
+        print(f"✓ Output file set to: {output_file}")
+        break
+    
+    return yaml_file, output_file
+
+
+def main():
+    """Main entry point with interactive setup"""
+    import sys
+    import os
+    
+    try:
+        # Get user input for files
+        yaml_file, output_file = get_user_input()
+        
+        print()
+        print("=== Initializing ITACBS Controller ===")
+        
+        # Create and run the controller
+        controller = ITACBSController(yaml_file, output_file)
+        controller.interactive_loop()
+        
+    except KeyboardInterrupt:
+        print("\nSetup cancelled by user.")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

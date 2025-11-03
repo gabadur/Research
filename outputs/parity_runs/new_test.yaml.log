@@ -1,0 +1,143 @@
+=== ITACBS MapController Setup ===
+File paths are simplified:
+  - Input files: assumed to be in 'map_file/' directory
+  - Output files: assumed to be in 'outputs/' directory
+  - You only need to enter the filename (e.g., 'test.yaml')
+
+Available map files in map_file/ directory:
+  1. alreadythere.yaml
+  2. debug_cbs_data.yaml
+  3. debug_data.yaml
+  4. lessagents.yaml
+  5. lessagents2.yaml
+  6. nogoals.yaml
+  7. test.yaml
+  8. test_no_final.yaml
+  9. testmid.yaml
+  10. testmid2.yaml
+
+Enter YAML file name: ✓ YAML file found: map_file/test.yaml
+Enter output file name: ✓ Output file set to: outputs/result_new.yaml
+
+=== Initializing MapController ===
+
+=== Map Controller ===
+Commands:
+  print
+  run
+  quit/Q
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 6
+Unique Goals: 6
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  # [91mG5_4[0m   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   . [91mG5_3[0m   #   #   .   #   #   .   .   .
+  #   .   . [91mG5_1[0m   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   . [91mG5_2[0m   #   #   .   #   #   .   .   .
+  #   .   . [91mG5_0[0m   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   # [91mG5_5[0m   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .  R0   .  R1   .   C  R2   C   .   .  R3   .  R4   .  R5   .
+
+Potential Goals:
+  agent0: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1
+  agent1: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1
+  agent2: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1
+  agent3: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1
+  agent4: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1
+  agent5: (10,3):1, (8,3):1, (9,7):1, (7,7):1, (5,1):1, (12,13):1
+
+Global Goals (shared pool):
+  (5,1): 1
+  (7,7): 1
+  (8,3): 1
+  (9,7): 1
+  (10,3): 1
+  (12,13): 1
+
+Robot Status:
+  agent0: Position=(15, 1), No goal assigned
+  agent1: Position=(15, 3), No goal assigned
+  agent2: Position=(15, 6), No goal assigned
+  agent3: Position=(15, 10), No goal assigned
+  agent4: Position=(15, 12), No goal assigned
+  agent5: Position=(15, 14), No goal assigned
+Rendered map PNG: outputs/renders/map_1760436133362.png
+
+Enter command: ✓ Created temporary input file: temp_input_map_1760436133849.yaml
+Running command: build/ITACBS_remake -i temp_input_map_1760436133849.yaml -o outputs/result_new.yaml
+✓ ITACBS execution completed. Output: outputs/result_new.yaml
+Status: ok
+✓ Map updated from output file
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 16x16
+Obstacles: 140
+Start Positions (c): 3
+Total Agents: 6
+Unique Goals: 0
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #   .   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #  R4   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .  R3   #   #   .   #   #   .   .   .
+  #   .   .  R1   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   .   .  R2   #   #   .   #   #   .   .   .
+  #   .   .  R0   #   #   .   #   #   .   .   .   #   #   .   #
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   #   .   #   #   .   .   .   #   #   .   #   #  R5   .   .
+  #   #   .   #   #   #   .   #   #   #   .   #   #   #   .   #
+  #   .   .   .   #   #   .   #   #   .   .   .   #   #   .   #
+  .   .   .   .   .   C   C   C   .   .   .   .   .   .   .   .
+
+Potential Goals:
+  agent0: 
+  agent1: 
+  agent2: 
+  agent3: 
+  agent4: 
+  agent5: 
+
+Global Goals (shared pool):
+  (5,1): 0
+  (7,7): 0
+  (8,3): 0
+  (9,7): 0
+  (10,3): 0
+  (12,13): 0
+
+Robot Status:
+  agent0: Position=(10, 3), At goal
+  agent1: Position=(8, 3), At goal
+  agent2: Position=(9, 7), At goal
+  agent3: Position=(7, 7), At goal
+  agent4: Position=(5, 1), At goal
+  agent5: Position=(12, 13), At goal
+Rendered map PNG: outputs/renders/map_1760436133923.png
+
+Enter command: Cleaning up temporary files...
+Tracked temp files created this session:
+  temp_input_map_1760436133849.yaml
+Deleted temp files:
+  temp_input_map_1760436133849.yaml
+Goodbye!

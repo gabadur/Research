@@ -1,0 +1,409 @@
+=== ITACBS Lifelong Controller Setup ===
+File paths are simplified:
+  - Input files: assumed to be in 'map_file/' directory
+  - Output files: assumed to be in 'outputs/' directory
+  - You only need to enter the filename (e.g., 'test.yaml')
+
+Available map files in map_file/ directory:
+  1. alreadythere.yaml
+  2. debug_cbs_data.yaml
+  3. debug_data.yaml
+  4. lessagents.yaml
+  5. lessagents2.yaml
+  6. nogoals.yaml
+  7. test.yaml
+  8. test_no_final.yaml
+  9. testmid.yaml
+  10. testmid2.yaml
+
+Enter YAML file name: ✓ YAML file found: map_file/debug_data.yaml
+Enter output file name: ✓ Output file set to: outputs/result_old.yaml
+
+=== Initializing ITACBS Controller ===
+✓ Successfully loaded map and agents from: map_file/debug_data.yaml
+✓ Output will be written to: outputs/result_old.yaml
+✓ ITACBS executable: build/ITACBS_remake
+
+=== ITACBS Lifelong Controller ===
+Commands:
+  print  - Print current map and robot status
+  run    - Run ITACBS algorithm
+  quit/Q - Exit the program
+========================================
+
+Enter command: 
+=== Current Map and Robot Status ===
+Map: 81x65
+Obstacles: 2820
+Start Positions (c): 0
+Total Agents: 140
+Unique Goals: 140
+
+ASCII Map (R# = Robot, # = Obstacle, C = Start Pos, G#_# = Goals, . = Free):
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   # R19   #   #   #   #   #   .   #   #   #   #   #   #   # [91mG4_1[0m   .   .   .   .   .   . R69   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   .   .   .   .   . [91mG139_3[0m   .   .   #   #   #   #   #   #   .   .   .   .   .   . R57   . [91mG59_3[0m   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   #   #   .   .   . [91mG79_0[0m   .   . R126 [91mG9_4[0m   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   . [91mG134_0[0m   #   #   #   #   #   #   #   #   #   #
+  #   #   #   . R130   .   .   .   .   .   .   .   #   #   #   #   #   #   # [91mG44_3[0m   .   .   . R106 R125   .   .  R2   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #
+  #   #   #   .   .   .   .   . R81   . [91mG124_3[0m   #   #   #   #   #   #   #   #   .   .   .   .   . R99   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   . [91mG79_3[0m   .   .   .   .   .   .   .   #   #   #   #   #
+  #   #   .   .   .   .   . R21   .   .   .   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   . R88   .   .   .   .   .   . R73   #   #   #   #   #
+  #   #   .   .   .   .   . R102   .   .   .   #   #   #   #   #   #   # [91mG129_3[0m [91mG99_0[0m [91mG69_0[0m   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   .   .   .   #   #   #   #   .   .   .   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   .   .   . [91mG134_2[0m   .   .   .   .   .   #   #   #   #   #   #   #   #   #   . [91mG4_4[0m   . R92   .   .   .   .   .   #   #   #   #   #   #   #   .   .   .   .   #   #   #   .   . R123   #   #   #   . R60   .   . R25   .   . [91mG49_1[0m   .   .   .   .   .   #   #   #
+  #   # [91mG104_2[0m   .   . R83   . [91mG69_1[0m [91mG34_2[0m   .   .   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   .   .   .   .   .   .   .   .   .   . R54   .   .   .   .   .   .   . [91mG114_3[0m R63 R24   . R138   .   .   .   . [91mG24_2[0m   #   #   #
+  #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   .   .   . [91mG29_4[0m   .   .   .   .   . [91mG54_0[0m [91mG89_4[0m   .   .   .   .   .   . [91mG134_1[0m R62 R47  R1   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   #   .   . [91mG114_1[0m   .   .   .   .   .   . R104   .   .   #   #   #   #   .   .   .   .   . [91mG114_4[0m   .   .   .   .   .   . [91mG109_1[0m   .   .   .   .   .   .   .   . R135   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG84_4[0m   .   . R38   .   #   #   #
+  #   #   #   .   .   .   .   .   .   . [91mG79_2[0m   .   .   .   .   #   #   #   #   .   .   . [91mG109_4[0m   .   . R31   .   .   .  R3   .   .   .   .   .   . R34   .   .   .   .   . R82 [91mG119_1[0m   .   .   .   .   .   .   .   . [91mG104_4[0m   . R121   .   .   .   .   .   .   #   #   #   #
+  #   #   .   .   . R78 R36   .   .   .   . R97   .   .   .   #   #   #   #   .   .   .   .   . [91mG54_3[0m   . [91mG69_3[0m   .   .   .   #   #   #   #   #   . R77   .   .   #   #   #   .   .   .   .   .   #   #   #   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   # R70   .   .   .   .   .   .   .   .   .   .   #   #   #   # [91mG29_1[0m R107   .   .   .   .   .   . R53   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   .   #   #   #   #   .   .   .   .   .   #   #   #   #   #   # [91mG34_4[0m   .   .   .   . [91mG24_0[0m   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   # R114   #   #   #   #   .   . [91mG74_0[0m   .   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   # R20   #   #   #   #   .   .   .   .   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   .   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   . [91mG39_4[0m   .   .   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   #   #   #   #   #   #
+  #   #   #   #   . [91mG104_0[0m   .   .  R0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   .   .   . [91mG109_0[0m   #   #   #   #   #   #   #   #   #   #   #   .   .   .   . R29   #   #   #   #   #   #   #   #   #
+  #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   .   .   . [91mG39_0[0m   . R133   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   #   .   . R40   . [91mG24_4[0m R35   .   .   .   .   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   .   . [91mG139_1[0m   .   .   .   #   #   #   #   #   #   #   #   #   #   #   .   .   . [91mG59_1[0m   .   #   #   #   #   #   #   #   #   #
+  #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   .   .   .   .   . [91mG84_0[0m   .   .   .   .   #   #   #   #   #   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   # R27   .   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   #   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   . [91mG89_2[0m   #   #   #   #   #   #   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   # R84   .   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   .   . R98   .   .   #   #   #   #   #   #   #   #   #
+  #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   . R137   .   . R22   .   .   .   .   .   #   #   #   #   . R134   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   . [91mG9_0[0m   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   . R93   .   .   .   .   .   .   . R28   .   .   .   .   .   .   .   .   . R16   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #
+  #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG99_2[0m   .   .   .   .   .   .   .   .   .   .   .   . R39   .   . [91mG49_3[0m   .   .   .   . [91mG84_2[0m   .   #   #   #   #   #   #   #   #   #
+  #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   # R37   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG14_0[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   .   . R41   . [91mG59_2[0m   . R124   .   .   .   .   . R58   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   . [91mG29_3[0m   .   . [91mG129_1[0m   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   . R50   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   # R43   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .  R9   .   .   . R122   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   . [91mG124_2[0m   .   .   .   .   .   .   . [91mG29_2[0m   .   .   .   .   #   #   #   #   #   #   #   .   .   .   .   #   #   #   #   #   #   #   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   # [91mG119_3[0m   .   . R128   .   .   . [91mG74_1[0m   . R91   .   . [91mG14_2[0m   .   .   .   .   .   .   .   .   #   #   #   .   .   .   .   .   #   #   # [91mG129_2[0m   .   .   .   .   .   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   . [91mG64_2[0m   .   .   . [91mG19_1[0m   .   .   .   .   .   . [91mG119_4[0m   .   .   .   .   .   .   .   . R100   .   .   .   .   .   .   .   . [91mG109_2[0m   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG104_1[0m   .   . R66   .   . [91mG139_4[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   . R116   .   .   . R101   .   .   .   .   .   .   .   .   . R64   .   .   .   .   .   .   .   . R120   .   .   .   .   .   . [91mG9_2[0m   .   .   .   .   .   .   .   .   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG94_4[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . R90   .   .   .   . R112   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . [91mG84_3[0m [91mG94_3[0m   .   .   .   .   .   . R74   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG124_4[0m   .   .   .   .   .   . [91mG74_2[0m   .   .   .   .   . [91mG44_4[0m   .   .   .   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   # R12   .   .   .   .   .   .   .   .   .   .   . R117   .   .   .   .   .   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   . R86   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   . [91mG19_2[0m  R8   .   .   . [91mG134_4[0m   .   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . R51   #   #   #   #   .   .   .   .   .   #   #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   .   .   . [91mG4_3[0m [91mG54_4[0m   .   .   .   .   .   .   .   . R105   .   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   # R71   .   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . R15   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . [91mG89_0[0m   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . [91mG124_1[0m   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   .   #   #   #   #   #   #   # R95   #   #   #   #   #   #   #   #   #   .   .   .   .   .   #   #   #   #   #   #   #   #   #   .   #   #   #   #   #   #   #   #   #   #   .   .   .   . [91mG9_1[0m R11   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   .   #   #   #   #   #   #   #   .   #   #   #   #   #   #   # R23   .   .   .   .   . [91mG44_0[0m   .   .   .   #   #   #   #   #   #   .   #   #   #   #   #   #   #   #   #   #   . [91mG119_0[0m   .   .   .   .   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   .   .   #   #   #   #   #   #   .   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   .   #   #   #   #   #   #   #   #   #   #   .   . [91mG44_2[0m   .   .   .   .   #   #   #   #   #   #   #
+  #   #   #   #   .   .   #   #   .   .   #   #   #   .   #   #   .   .   .   #   #   #   .   .   .   .   .   .   . [91mG119_2[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   .   .   .   .   .   .   .   .   .   #   #   #   #   #
+  #   #   .   .   .   .   .   . R32   .   .   .   .   .   . [91mG39_3[0m   .   .   .   .   .   . [91mG54_2[0m   .   .   .   .   .   .   . [91mG74_3[0m   .   .   .   .   .   .   .   .   .   .   .   . [91mG19_3[0m   .   .   #   #   #   #   #   .   .   .   .   .   .   .   .   .   #   #   #   #   #
+  #   #   .   .   .   .   .   .   .   .   . R48 [91mG44_1[0m   .   .   .   .   . [91mG64_0[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG9_3[0m   .   .   .   .   .   .   .   #   #   #   #   #   . R26   .   .   .   .   .   .   #   #   #   #   #   #
+  #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   # R110   . [91mG34_1[0m   .   . [91mG24_3[0m R67 R94   #   #   #   #   #   #
+  #   #   .   .   .   .   .   .   .   .   .   .   .   #   #   .   # [91mG49_0[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . R52   .   .   #   #   #   #   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #
+  #   #   # [91mG94_2[0m   .   #   #   .   .   .   .   .   .   #   #   #   #   .   .   .   .   #   #   . [91mG69_2[0m   .   .   .   .  R6 R14   .   .   .   . [91mG94_1[0m   .   .   .   .   .   .   .   . R68   .   #   #   #   #   . [91mG114_0[0m   .   .   . [91mG64_3[0m   .   .   .   .   .   #   #   #   #
+  #   #   #   .   .   #   #   #   #   # [91mG129_0[0m   .   #   #   #   #   #   .   .   .   .   #   #   #   #   .   .   .   .   .   . [91mG104_3[0m R139   .   #   #   #   #   #   # R44   #   #   #   .   .   #   #   #   #   .   . [91mG54_1[0m   .   .   .   .   .   .   .   #   #   #   #   #
+  #   #   #   .   .   #   #   #   #   #   .   .   .   #   #   #   # R49   .   .   .   #   #   #   # [91mG4_0[0m   .   .   .   . [91mG69_4[0m   .   .   .   #   #   #   #   #   #   .   #   #   #   #   .   #   #   #   #   .   .   .   .   .   .   . [91mG129_4[0m [91mG139_0[0m   .   .   .   #   #   #
+  #   #   #   .   .   #   #   #   .   .   .   .   .   .   .   #   #   .   .   .   #   #   #   #   .   .   .   .   . [91mG99_1[0m   .   .   .   .   #   #   #   #   #   #   .   #   #   #   #   .   #   #   #   #   .   .   .   .   .   #   #   #   #   #   #   .   #   #   #
+  #   #   #   .   .   .   .   .   .   .   .   .   .   . R89   .   .   .   .   .   #   #   #   #   #   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG34_0[0m   .   #   #   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   . R76   .   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   . R136   . R18   .   .   .   .   .   .   .   .   .   #   #   #   #   . [91mG4_2[0m   .   .   .   .   . [91mG99_3[0m R46   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   .   .   .   . R61   .   .   .   .   .   .   .   .   .   .   .   .   . R96   .   . [91mG49_2[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG59_0[0m   .   .   .   .   #   #   #   #
+  #   #   #   #   #   #   .   . R103 [91mG74_4[0m   .   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . R129   .   .   . R30   .   .   .   .   .   .   .   . [91mG89_1[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #
+  #   #   #   #   #   #   .   .   .   .   .   #   #   #   .   .   .   .   .   .   .   .   . R72   .  R4   .   .   .   .   .   .   .   .   . R17   .   .   .   .   .   .   .   .   .   .   . [91mG14_3[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   .   .   .   .   .   #   #   #   # [91mG99_4[0m   .   .   .   .   .   . R80   . [91mG19_0[0m   .   .   . R65 [91mG34_3[0m   .   #   #   #   # R108   .   .   .   . R10   .   .   .   .   .   .  R5   .   .   . R131   .   .   .   .   .   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   .   .   .   .   .   #   #   #   # R111   .   .   . R56   .   .   .   #   #   #   .   .   .   .   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   . R87   .   .   .   .   .   .   .   .   .   . R55   .   .   .   #   #
+  #   #   #   #   #   .   .   .   .   .   #   #   #   #   .   .   .   .   .   .   . R132   #   #   #   .   .   . R109   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   . R118   .   .   .   .   .   .   .   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   .   .   .   .   .   #   #   #   #   .   .   .   .   .  R7   .   .   #   #   #   #   #   #   .   .   #   #   #   # R42   .   .   .   .   . [91mG64_4[0m   .   .   .   . [91mG109_3[0m   .   .   .   .   . R127   .   .   .   .   .   .   .   .   .   .   .   #   #
+  #   #   #   #   #   .   .   . [91mG39_2[0m   .   #   #   #   #   .   .   .   .   . [91mG19_4[0m   .   .   #   #   #   #   #   #   . R13   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . [91mG14_4[0m   .   .   .   . [91mG24_1[0m   .   .   . R75   .   #   #
+  #   #   #   #   #   . [91mG94_0[0m   .   .   .   #   #   #   # R33 [91mG124_0[0m   .   .   .   . R45   .   #   #   #   #   #   #   .   .   #   #   #   #   #   #   .   .   .   .   .   .   .   . [91mG39_1[0m   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . R119   .
+  #   #   #   #   #   .   .   .   .   .   .   .   . [91mG79_4[0m   .   .   .   #   #   #   .   .   #   #   #   #   #   #   .   #   #   #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   . R115   . R85   .   .   .
+  #   #   #   #   #   .   .   .   .   . R113   .   . R79   .   .   #   #   #   #   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   .   .   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   . [91mG14_1[0m   .   .   .   .   .
+  #   #   #   #   #   .   .   .   .   .   .   .   .   .   .   .   #   #   #   #   .   .   . R59   #   #   #   #   #   #   #   #   #   #   #   #   .   . [91mG29_0[0m   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   .   . [91mG114_2[0m   .   .   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+  #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #   #
+
+Potential Goals:
+  agent0: (60,25), (2,19), (66,35), (45,50), (9,21)
+  agent1: (60,25), (2,19), (66,35), (45,50), (9,21)
+  agent2: (60,25), (2,19), (66,35), (45,50), (9,21)
+  agent3: (60,25), (2,19), (66,35), (45,50), (9,21)
+  agent4: (60,25), (2,19), (66,35), (45,50), (9,21)
+  agent5: (26,52), (50,55), (40,52), (55,38), (4,11)
+  agent6: (26,52), (50,55), (40,52), (55,38), (4,11)
+  agent7: (26,52), (50,55), (40,52), (55,38), (4,11)
+  agent8: (26,52), (50,55), (40,52), (55,38), (4,11)
+  agent9: (26,52), (50,55), (40,52), (55,38), (4,11)
+  agent10: (29,48), (77,59), (37,30), (69,47), (74,52)
+  agent11: (29,48), (77,59), (37,30), (69,47), (74,52)
+  agent12: (29,48), (77,59), (37,30), (69,47), (74,52)
+  agent13: (29,48), (77,59), (37,30), (69,47), (74,52)
+  agent14: (29,48), (77,59), (37,30), (69,47), (74,52)
+  agent15: (70,23), (38,30), (44,54), (54,43), (74,19)
+  agent16: (70,23), (38,30), (44,54), (54,43), (74,19)
+  agent17: (70,23), (38,30), (44,54), (54,43), (74,19)
+  agent18: (70,23), (38,30), (44,54), (54,43), (74,19)
+  agent19: (70,23), (38,30), (44,54), (54,43), (74,19)
+  agent20: (16,25), (74,57), (10,61), (56,56), (22,7)
+  agent21: (16,25), (74,57), (10,61), (56,56), (22,7)
+  agent22: (16,25), (74,57), (10,61), (56,56), (22,7)
+  agent23: (16,25), (74,57), (10,61), (56,56), (22,7)
+  agent24: (16,25), (74,57), (10,61), (56,56), (22,7)
+  agent25: (78,38), (15,19), (36,30), (31,25), (11,23)
+  agent26: (78,38), (15,19), (36,30), (31,25), (11,23)
+  agent27: (78,38), (15,19), (36,30), (31,25), (11,23)
+  agent28: (78,38), (15,19), (36,30), (31,25), (11,23)
+  agent29: (78,38), (15,19), (36,30), (31,25), (11,23)
+  agent30: (63,20), (56,53), (10,8), (70,28), (16,20)
+  agent31: (63,20), (56,53), (10,8), (70,28), (16,20)
+  agent32: (63,20), (56,53), (10,8), (70,28), (16,20)
+  agent33: (63,20), (56,53), (10,8), (70,28), (16,20)
+  agent34: (63,20), (56,53), (10,8), (70,28), (16,20)
+  agent35: (21,37), (75,44), (74,8), (54,15), (19,37)
+  agent36: (21,37), (75,44), (74,8), (54,15), (19,37)
+  agent37: (21,37), (75,44), (74,8), (54,15), (19,37)
+  agent38: (21,37), (75,44), (74,8), (54,15), (19,37)
+  agent39: (21,37), (75,44), (74,8), (54,15), (19,37)
+  agent40: (51,30), (55,12), (52,53), (5,19), (42,57)
+  agent41: (51,30), (55,12), (52,53), (5,19), (42,57)
+  agent42: (51,30), (55,12), (52,53), (5,19), (42,57)
+  agent43: (51,30), (55,12), (52,53), (5,19), (42,57)
+  agent44: (51,30), (55,12), (52,53), (5,19), (42,57)
+  agent45: (57,17), (9,56), (67,38), (28,49)
+  agent46: (57,17), (9,56), (67,38), (28,49)
+  agent47: (57,17), (9,56), (67,38), (28,49)
+  agent48: (57,17), (9,56), (67,38), (28,49)
+  agent49: (57,17), (9,56), (67,38), (28,49)
+  agent50: (11,29), (59,52), (54,22), (14,24), (45,51)
+  agent51: (11,29), (59,52), (54,22), (14,24), (45,51)
+  agent52: (11,29), (59,52), (54,22), (14,24), (45,51)
+  agent53: (11,29), (59,52), (54,22), (14,24), (45,51)
+  agent54: (11,29), (59,52), (54,22), (14,24), (45,51)
+  agent55: (67,56), (22,54), (30,38), (3,26)
+  agent56: (67,56), (22,54), (30,38), (3,26)
+  agent57: (67,56), (22,54), (30,38), (3,26)
+  agent58: (67,56), (22,54), (30,38), (3,26)
+  agent59: (67,56), (22,54), (30,38), (3,26)
+  agent60: (55,18), (38,26), (58,55), (73,40)
+  agent61: (55,18), (38,26), (58,55), (73,40)
+  agent62: (55,18), (38,26), (58,55), (73,40)
+  agent63: (55,18), (38,26), (58,55), (73,40)
+  agent64: (55,18), (38,26), (58,55), (73,40)
+  agent65: (8,20), (10,7), (58,24), (14,26), (60,30)
+  agent66: (8,20), (10,7), (58,24), (14,26), (60,30)
+  agent67: (8,20), (10,7), (58,24), (14,26), (60,30)
+  agent68: (8,20), (10,7), (58,24), (14,26), (60,30)
+  agent69: (8,20), (10,7), (58,24), (14,26), (60,30)
+  agent70: (17,11), (37,25), (42,51), (54,30), (68,9)
+  agent71: (17,11), (37,25), (42,51), (54,30), (68,9)
+  agent72: (17,11), (37,25), (42,51), (54,30), (68,9)
+  agent73: (17,11), (37,25), (42,51), (54,30), (68,9)
+  agent74: (17,11), (37,25), (42,51), (54,30), (68,9)
+  agent75: (4,7), (13,10), (6,52), (76,13)
+  agent76: (4,7), (13,10), (6,52), (76,13)
+  agent77: (4,7), (13,10), (6,52), (76,13)
+  agent78: (4,7), (13,10), (6,52), (76,13)
+  agent79: (4,7), (13,10), (6,52), (76,13)
+  agent80: (23,24), (28,54), (42,20), (12,57)
+  agent81: (23,24), (28,54), (42,20), (12,57)
+  agent82: (23,24), (28,54), (42,20), (12,57)
+  agent83: (23,24), (28,54), (42,20), (12,57)
+  agent84: (23,24), (28,54), (42,20), (12,57)
+  agent85: (47,52), (68,46), (24,28), (11,30)
+  agent86: (47,52), (68,46), (24,28), (11,30)
+  agent87: (47,52), (68,46), (24,28), (11,30)
+  agent88: (47,52), (68,46), (24,28), (11,30)
+  agent89: (47,52), (68,46), (24,28), (11,30)
+  agent90: (75,6), (58,35), (58,3), (42,21), (41,39)
+  agent91: (75,6), (58,35), (58,3), (42,21), (41,39)
+  agent92: (75,6), (58,35), (58,3), (42,21), (41,39)
+  agent93: (75,6), (58,35), (58,3), (42,21), (41,39)
+  agent94: (75,6), (58,35), (58,3), (42,21), (41,39)
+  agent95: (8,19), (61,29), (28,33), (66,41), (70,14)
+  agent96: (8,19), (61,29), (28,33), (66,41), (70,14)
+  agent97: (8,19), (61,29), (28,33), (66,41), (70,14)
+  agent98: (8,19), (61,29), (28,33), (66,41), (70,14)
+  agent99: (8,19), (61,29), (28,33), (66,41), (70,14)
+  agent100: (20,5), (39,37), (10,2), (59,31), (13,52)
+  agent101: (20,5), (39,37), (10,2), (59,31), (13,52)
+  agent102: (20,5), (39,37), (10,2), (59,31), (13,52)
+  agent103: (20,5), (39,37), (10,2), (59,31), (13,52)
+  agent104: (20,5), (39,37), (10,2), (59,31), (13,52)
+  agent105: (20,39), (12,31), (38,55), (73,45), (13,22)
+  agent106: (20,39), (12,31), (38,55), (73,45), (13,22)
+  agent107: (20,39), (12,31), (38,55), (73,45), (13,22)
+  agent108: (20,39), (12,31), (38,55), (73,45), (13,22)
+  agent109: (20,39), (12,31), (38,55), (73,45), (13,22)
+  agent110: (58,51), (12,5), (78,60), (10,52), (12,24)
+  agent111: (58,51), (12,5), (78,60), (10,52), (12,24)
+  agent112: (58,51), (12,5), (78,60), (10,52), (12,24)
+  agent113: (58,51), (12,5), (78,60), (10,52), (12,24)
+  agent114: (58,51), (12,5), (78,60), (10,52), (12,24)
+  agent115: (51,52), (13,43), (53,29), (37,18), (38,37)
+  agent116: (51,52), (13,43), (53,29), (37,18), (38,37)
+  agent117: (51,52), (13,43), (53,29), (37,18), (38,37)
+  agent118: (51,52), (13,43), (53,29), (37,18), (38,37)
+  agent119: (51,52), (13,43), (53,29), (37,18), (38,37)
+  agent120: (75,15), (48,28), (36,22), (6,10), (42,44)
+  agent121: (75,15), (48,28), (36,22), (6,10), (42,44)
+  agent122: (75,15), (48,28), (36,22), (6,10), (42,44)
+  agent123: (75,15), (48,28), (36,22), (6,10), (42,44)
+  agent124: (75,15), (48,28), (36,22), (6,10), (42,44)
+  agent125: (59,10), (31,28), (37,50), (8,18), (60,57)
+  agent126: (59,10), (31,28), (37,50), (8,18), (60,57)
+  agent127: (59,10), (31,28), (37,50), (8,18), (60,57)
+  agent128: (59,10), (31,28), (37,50), (8,18), (60,57)
+  agent129: (59,10), (31,28), (37,50), (8,18), (60,57)
+  agent130: (4,54), (11,37), (9,5), (44,59)
+  agent131: (4,54), (11,37), (9,5), (44,59)
+  agent132: (4,54), (11,37), (9,5), (44,59)
+  agent133: (4,54), (11,37), (9,5), (44,59)
+  agent134: (4,54), (11,37), (9,5), (44,59)
+  agent135: (60,58), (22,36), (3,9), (39,43)
+  agent136: (60,58), (22,36), (3,9), (39,43)
+  agent137: (60,58), (22,36), (3,9), (39,43)
+  agent138: (60,58), (22,36), (3,9), (39,43)
+  agent139: (60,58), (22,36), (3,9), (39,43)
+
+Robot Status:
+  Robot 0 (agent0): Position=(20, 8), No goal assigned
+  Robot 1 (agent1): Position=(11, 40), No goal assigned
+  Robot 2 (agent2): Position=(5, 27), No goal assigned
+  Robot 3 (agent3): Position=(13, 29), No goal assigned
+  Robot 4 (agent4): Position=(69, 25), No goal assigned
+  Robot 5 (agent5): Position=(70, 46), No goal assigned
+  Robot 6 (agent6): Position=(58, 29), No goal assigned
+  Robot 7 (agent7): Position=(73, 19), No goal assigned
+  Robot 8 (agent8): Position=(44, 55), No goal assigned
+  Robot 9 (agent9): Position=(35, 20), No goal assigned
+  Robot 10 (agent10): Position=(70, 39), No goal assigned
+  Robot 11 (agent11): Position=(50, 56), No goal assigned
+  Robot 12 (agent12): Position=(43, 20), No goal assigned
+  Robot 13 (agent13): Position=(74, 29), No goal assigned
+  Robot 14 (agent14): Position=(58, 30), No goal assigned
+  Robot 15 (agent15): Position=(47, 28), No goal assigned
+  Robot 16 (agent16): Position=(27, 49), No goal assigned
+  Robot 17 (agent17): Position=(69, 35), No goal assigned
+  Robot 18 (agent18): Position=(66, 20), No goal assigned
+  Robot 19 (agent19): Position=(2, 5), No goal assigned
+  Robot 20 (agent20): Position=(18, 4), No goal assigned
+  Robot 21 (agent21): Position=(7, 7), No goal assigned
+  Robot 22 (agent22): Position=(26, 24), No goal assigned
+  Robot 23 (agent23): Position=(51, 24), No goal assigned
+  Robot 24 (agent24): Position=(10, 54), No goal assigned
+  Robot 25 (agent25): Position=(9, 53), No goal assigned
+  Robot 26 (agent26): Position=(55, 52), No goal assigned
+  Robot 27 (agent27): Position=(23, 51), No goal assigned
+  Robot 28 (agent28): Position=(27, 39), No goal assigned
+  Robot 29 (agent29): Position=(20, 55), No goal assigned
+  Robot 30 (agent30): Position=(68, 37), No goal assigned
+  Robot 31 (agent31): Position=(13, 25), No goal assigned
+  Robot 32 (agent32): Position=(54, 8), No goal assigned
+  Robot 33 (agent33): Position=(75, 14), No goal assigned
+  Robot 34 (agent34): Position=(13, 36), No goal assigned
+  Robot 35 (agent35): Position=(22, 8), No goal assigned
+  Robot 36 (agent36): Position=(14, 6), No goal assigned
+  Robot 37 (agent37): Position=(29, 19), No goal assigned
+  Robot 38 (agent38): Position=(12, 60), No goal assigned
+  Robot 39 (agent39): Position=(28, 46), No goal assigned
+  Robot 40 (agent40): Position=(22, 5), No goal assigned
+  Robot 41 (agent41): Position=(30, 36), No goal assigned
+  Robot 42 (agent42): Position=(73, 34), No goal assigned
+  Robot 43 (agent43): Position=(33, 18), No goal assigned
+  Robot 44 (agent44): Position=(59, 40), No goal assigned
+  Robot 45 (agent45): Position=(75, 20), No goal assigned
+  Robot 46 (agent46): Position=(66, 42), No goal assigned
+  Robot 47 (agent47): Position=(11, 39), No goal assigned
+  Robot 48 (agent48): Position=(55, 11), No goal assigned
+  Robot 49 (agent49): Position=(60, 17), No goal assigned
+  Robot 50 (agent50): Position=(32, 28), No goal assigned
+  Robot 51 (agent51): Position=(45, 21), No goal assigned
+  Robot 52 (agent52): Position=(57, 43), No goal assigned
+  Robot 53 (agent53): Position=(15, 27), No goal assigned
+  Robot 54 (agent54): Position=(10, 44), No goal assigned
+  Robot 55 (agent55): Position=(71, 59), No goal assigned
+  Robot 56 (agent56): Position=(71, 18), No goal assigned
+  Robot 57 (agent57): Position=(3, 24), No goal assigned
+  Robot 58 (agent58): Position=(30, 46), No goal assigned
+  Robot 59 (agent59): Position=(78, 23), No goal assigned
+  Robot 60 (agent60): Position=(9, 50), No goal assigned
+  Robot 61 (agent61): Position=(67, 21), No goal assigned
+  Robot 62 (agent62): Position=(11, 38), No goal assigned
+  Robot 63 (agent63): Position=(10, 53), No goal assigned
+  Robot 64 (agent64): Position=(40, 36), No goal assigned
+  Robot 65 (agent65): Position=(70, 27), No goal assigned
+  Robot 66 (agent66): Position=(39, 40), No goal assigned
+  Robot 67 (agent67): Position=(56, 57), No goal assigned
+  Robot 68 (agent68): Position=(58, 44), No goal assigned
+  Robot 69 (agent69): Position=(2, 26), No goal assigned
+  Robot 70 (agent70): Position=(15, 4), No goal assigned
+  Robot 71 (agent71): Position=(46, 51), No goal assigned
+  Robot 72 (agent72): Position=(69, 23), No goal assigned
+  Robot 73 (agent73): Position=(7, 59), No goal assigned
+  Robot 74 (agent74): Position=(42, 28), No goal assigned
+  Robot 75 (agent75): Position=(74, 61), No goal assigned
+  Robot 76 (agent76): Position=(65, 58), No goal assigned
+  Robot 77 (agent77): Position=(14, 36), No goal assigned
+  Robot 78 (agent78): Position=(14, 5), No goal assigned
+  Robot 79 (agent79): Position=(77, 13), No goal assigned
+  Robot 80 (agent80): Position=(70, 21), No goal assigned
+  Robot 81 (agent81): Position=(6, 8), No goal assigned
+  Robot 82 (agent82): Position=(13, 42), No goal assigned
+  Robot 83 (agent83): Position=(10, 5), No goal assigned
+  Robot 84 (agent84): Position=(24, 51), No goal assigned
+  Robot 85 (agent85): Position=(76, 61), No goal assigned
+  Robot 86 (agent86): Position=(44, 29), No goal assigned
+  Robot 87 (agent87): Position=(71, 48), No goal assigned
+  Robot 88 (agent88): Position=(7, 52), No goal assigned
+  Robot 89 (agent89): Position=(62, 14), No goal assigned
+  Robot 90 (agent90): Position=(41, 55), No goal assigned
+  Robot 91 (agent91): Position=(37, 27), No goal assigned
+  Robot 92 (agent92): Position=(9, 23), No goal assigned
+  Robot 93 (agent93): Position=(27, 31), No goal assigned
+  Robot 94 (agent94): Position=(56, 58), No goal assigned
+  Robot 95 (agent95): Position=(50, 16), No goal assigned
+  Robot 96 (agent96): Position=(67, 35), No goal assigned
+  Robot 97 (agent97): Position=(14, 11), No goal assigned
+  Robot 98 (agent98): Position=(25, 53), No goal assigned
+  Robot 99 (agent99): Position=(6, 24), No goal assigned
+  Robot 100 (agent100): Position=(38, 46), No goal assigned
+  Robot 101 (agent101): Position=(40, 26), No goal assigned
+  Robot 102 (agent102): Position=(8, 7), No goal assigned
+  Robot 103 (agent103): Position=(68, 8), No goal assigned
+  Robot 104 (agent104): Position=(12, 12), No goal assigned
+  Robot 105 (agent105): Position=(45, 60), No goal assigned
+  Robot 106 (agent106): Position=(5, 23), No goal assigned
+  Robot 107 (agent107): Position=(15, 20), No goal assigned
+  Robot 108 (agent108): Position=(70, 34), No goal assigned
+  Robot 109 (agent109): Position=(72, 28), No goal assigned
+  Robot 110 (agent110): Position=(56, 51), No goal assigned
+  Robot 111 (agent111): Position=(71, 14), No goal assigned
+  Robot 112 (agent112): Position=(41, 60), No goal assigned
+  Robot 113 (agent113): Position=(77, 10), No goal assigned
+  Robot 114 (agent114): Position=(17, 4), No goal assigned
+  Robot 115 (agent115): Position=(76, 59), No goal assigned
+  Robot 116 (agent116): Position=(40, 22), No goal assigned
+  Robot 117 (agent117): Position=(43, 32), No goal assigned
+  Robot 118 (agent118): Position=(72, 48), No goal assigned
+  Robot 119 (agent119): Position=(75, 63), No goal assigned
+  Robot 120 (agent120): Position=(40, 45), No goal assigned
+  Robot 121 (agent121): Position=(13, 54), No goal assigned
+  Robot 122 (agent122): Position=(35, 24), No goal assigned
+  Robot 123 (agent123): Position=(9, 45), No goal assigned
+  Robot 124 (agent124): Position=(30, 40), No goal assigned
+  Robot 125 (agent125): Position=(5, 24), No goal assigned
+  Robot 126 (agent126): Position=(4, 10), No goal assigned
+  Robot 127 (agent127): Position=(73, 51), No goal assigned
+  Robot 128 (agent128): Position=(37, 21), No goal assigned
+  Robot 129 (agent129): Position=(68, 33), No goal assigned
+  Robot 130 (agent130): Position=(5, 4), No goal assigned
+  Robot 131 (agent131): Position=(70, 50), No goal assigned
+  Robot 132 (agent132): Position=(72, 21), No goal assigned
+  Robot 133 (agent133): Position=(21, 39), No goal assigned
+  Robot 134 (agent134): Position=(26, 35), No goal assigned
+  Robot 135 (agent135): Position=(12, 40), No goal assigned
+  Robot 136 (agent136): Position=(66, 18), No goal assigned
+  Robot 137 (agent137): Position=(26, 21), No goal assigned
+  Robot 138 (agent138): Position=(10, 56), No goal assigned
+  Robot 139 (agent139): Position=(59, 32), No goal assigned
+
+Enter command: 

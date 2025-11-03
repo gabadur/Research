@@ -1,0 +1,1 @@
+/usr/bin/c++  -Wall -Wextra -O3 -g CMakeFiles/ITACBS_remake.dir/main_ITACBS.cpp.o CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBS.cpp.o CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBSNode.cpp.o CMakeFiles/ITACBS_remake.dir/include/common.cpp.o -o ITACBS_remake  /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0 -lyaml-cpp 

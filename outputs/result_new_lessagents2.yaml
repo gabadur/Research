@@ -1,0 +1,21 @@
+status: no_solution_fallback
+statistics:
+  cost: -104
+  TA_runtime: 0
+  newnode_runtime: 0
+  firstconflict_runtime: 0
+  runtime: 0
+  lowlevel_search_time: 0
+  total_lowlevel_node: 1
+  lowLevelExpanded: 5
+  numTaskAssignments: 1
+  numTaskAssignmentChanged: 0
+schedule:
+  agent0:
+    - x: 15
+      y: 6
+      t: 0
+  agent1:
+    - x: 15
+      y: 5
+      t: 0

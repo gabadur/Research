@@ -1,0 +1,49 @@
+status: trivial
+statistics:
+  cost: 0
+  TA_runtime: 0
+  newnode_runtime: 0
+  firstconflict_runtime: 0
+  runtime: 0
+  lowlevel_search_time: 0
+  total_lowlevel_node: 0
+  lowLevelExpanded: 0
+  numTaskAssignments: 0
+  numTaskAssignmentChanged: 0
+schedule:
+  agent0:
+    - x: 0
+      y: 3
+      t: 0
+  agent1:
+    - x: 1
+      y: 3
+      t: 0
+  agent2:
+    - x: 3
+      y: 0
+      t: 0
+  agent3:
+    - x: 1
+      y: 0
+      t: 0
+  agent4:
+    - x: 0
+      y: 2
+      t: 0
+  agent5:
+    - x: 0
+      y: 0
+      t: 0
+  agent6:
+    - x: 2
+      y: 3
+      t: 0
+  agent7:
+    - x: 2
+      y: 0
+      t: 0
+  agent8:
+    - x: 3
+      y: 1
+      t: 0

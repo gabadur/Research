@@ -1,0 +1,17 @@
+SELECTIVE YAML TEST REPORT
+==============================
+
+lessagents.yaml: 🚨 Edge cases: Goal depletion, YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'
+  Edge cases: ['Goal depletion', "YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'"]
+
+lessagents2.yaml: 🚨 Edge cases: Goal depletion, YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'
+  Edge cases: ['Goal depletion', "YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'"]
+
+debug_data.yaml: ✓ No issues detected
+
+nogoals.yaml: 🚨 Edge cases: Goal depletion, YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'
+  Edge cases: ['Goal depletion', "YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'"]
+
+test.yaml: 🚨 Edge cases: Goal depletion, YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'
+  Edge cases: ['Goal depletion', "YAML parsing error: [Errno 2] No such file or directory: 'temp_input_1.yaml'"]
+

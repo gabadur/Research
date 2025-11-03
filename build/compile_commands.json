@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/gabriel-dalla-tor/Desktop/project/build",
+  "command": "/usr/bin/c++ -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB   -Wall -Wextra -O3 -g -std=c++17 -o CMakeFiles/ITACBS_remake.dir/main_ITACBS.cpp.o -c /home/gabriel-dalla-tor/Desktop/project/main_ITACBS.cpp",
+  "file": "/home/gabriel-dalla-tor/Desktop/project/main_ITACBS.cpp",
+  "output": "CMakeFiles/ITACBS_remake.dir/main_ITACBS.cpp.o"
+},
+{
+  "directory": "/home/gabriel-dalla-tor/Desktop/project/build",
+  "command": "/usr/bin/c++ -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB   -Wall -Wextra -O3 -g -std=c++17 -o CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBS.cpp.o -c /home/gabriel-dalla-tor/Desktop/project/include/ITACBS/ITACBS.cpp",
+  "file": "/home/gabriel-dalla-tor/Desktop/project/include/ITACBS/ITACBS.cpp",
+  "output": "CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBS.cpp.o"
+},
+{
+  "directory": "/home/gabriel-dalla-tor/Desktop/project/build",
+  "command": "/usr/bin/c++ -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB   -Wall -Wextra -O3 -g -std=c++17 -o CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBSNode.cpp.o -c /home/gabriel-dalla-tor/Desktop/project/include/ITACBS/ITACBSNode.cpp",
+  "file": "/home/gabriel-dalla-tor/Desktop/project/include/ITACBS/ITACBSNode.cpp",
+  "output": "CMakeFiles/ITACBS_remake.dir/include/ITACBS/ITACBSNode.cpp.o"
+},
+{
+  "directory": "/home/gabriel-dalla-tor/Desktop/project/build",
+  "command": "/usr/bin/c++ -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB   -Wall -Wextra -O3 -g -std=c++17 -o CMakeFiles/ITACBS_remake.dir/include/common.cpp.o -c /home/gabriel-dalla-tor/Desktop/project/include/common.cpp",
+  "file": "/home/gabriel-dalla-tor/Desktop/project/include/common.cpp",
+  "output": "CMakeFiles/ITACBS_remake.dir/include/common.cpp.o"
+}
+]

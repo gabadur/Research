@@ -1,0 +1,81 @@
+status: ok
+statistics:
+  cost: 20
+  TA_runtime: 0
+  newnode_runtime: 0
+  firstconflict_runtime: 0
+  runtime: 0
+  lowlevel_search_time: 0
+  total_lowlevel_node: 1
+  lowLevelExpanded: 71
+  numTaskAssignments: 1
+  numTaskAssignmentChanged: 0
+schedule:
+  agent0:
+    - x: 7
+      y: 7
+      t: 0
+    - x: 7
+      y: 6
+      t: 1
+    - x: 8
+      y: 6
+      t: 2
+    - x: 9
+      y: 6
+      t: 3
+    - x: 10
+      y: 6
+      t: 4
+    - x: 11
+      y: 6
+      t: 5
+    - x: 12
+      y: 6
+      t: 6
+    - x: 13
+      y: 6
+      t: 7
+    - x: 14
+      y: 6
+      t: 8
+    - x: 15
+      y: 6
+      t: 9
+  agent1:
+    - x: 12
+      y: 13
+      t: 0
+    - x: 12
+      y: 14
+      t: 1
+    - x: 13
+      y: 14
+      t: 2
+    - x: 14
+      y: 14
+      t: 3
+    - x: 15
+      y: 14
+      t: 4
+    - x: 15
+      y: 13
+      t: 5
+    - x: 15
+      y: 12
+      t: 6
+    - x: 15
+      y: 11
+      t: 7
+    - x: 15
+      y: 10
+      t: 8
+    - x: 15
+      y: 9
+      t: 9
+    - x: 15
+      y: 8
+      t: 10
+    - x: 15
+      y: 7
+      t: 11
